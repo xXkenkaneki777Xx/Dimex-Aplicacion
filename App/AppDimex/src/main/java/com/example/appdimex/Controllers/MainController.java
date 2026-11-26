@@ -107,7 +107,7 @@ public class MainController {
                 stage.setWidth(340);
             }
 
-            stage.setHeight(650);
+            stage.setHeight(800);
             stage.centerOnScreen();
 
         } catch (IOException e) {

@@ -9,13 +9,13 @@ public class Prospecto {
     private int idProspecto;
     private String nombre;
     private String apellidos;
-    private int telefono;
+    private String telefono;
     private Afiliacion afiliado;
     private String banco;
     private Date fechaNacimiento;
     private String direccion;
 
-    public Prospecto( String nombre, String apellidos, int telefono, Afiliacion afiliado, String banco, Date fechaNacimiento, String direccion) {
+    public Prospecto( String nombre, String apellidos, String telefono, Afiliacion afiliado, String banco, Date fechaNacimiento, String direccion) {
         this.nombre = nombre;
         this.apellidos = apellidos;
         this.telefono = telefono;
@@ -52,11 +52,11 @@ public class Prospecto {
         this.apellidos = apellidos;
     }
 
-    public int getTelefono() {
+    public String getTelefono() {
         return telefono;
     }
 
-    public void setTelefono(int telefono) {
+    public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 

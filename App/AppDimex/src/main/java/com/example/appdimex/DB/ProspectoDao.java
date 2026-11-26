@@ -19,7 +19,7 @@ public class ProspectoDao {
 
             ps.setString(1, prospecto.getNombre());
             ps.setString(2, prospecto.getApellidos());
-            ps.setInt(3, prospecto.getTelefono());
+            ps.setString(3, prospecto.getTelefono());
             String afiliacion = prospecto.getAfiliado().name();
             System.out.println(" Afiliación a guardar: '" + afiliacion + "'");
             ps.setString(4, afiliacion);
@@ -65,7 +65,7 @@ public class ProspectoDao {
                 //prospecto.setIdProspecto(rs.getInt("idprospecto"));
                 prospecto.setNombre(rs.getString("nombre"));
                 prospecto.setApellidos(rs.getString("apellidos"));
-                prospecto.setTelefono(rs.getInt("telefono"));
+                prospecto.setTelefono(rs.getString("telefono"));
                 prospecto.setAfiliado(Afiliacion.valueOf(rs.getString("afiliado")));
                 prospecto.setBanco(rs.getString("banco"));
                 prospecto.setFechaNacimiento(rs.getDate("fechaNacimiento"));
@@ -96,7 +96,7 @@ public class ProspectoDao {
                 //p.setIdProspecto(rs.getInt("idprospecto"));
                 p.setNombre(rs.getString("nombre"));
                 p.setApellidos(rs.getString("apellidos"));
-                p.setTelefono(rs.getInt("telefono"));
+                p.setTelefono(rs.getString("telefono"));
 
                 String afiliacionStr = rs.getString("afiliado");
                 if (afiliacionStr != null) {
