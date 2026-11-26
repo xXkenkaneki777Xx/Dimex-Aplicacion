@@ -50,7 +50,7 @@ public class CPController {
     private TableColumn<Prospecto, String> colApellidos;
 
     @FXML
-    private TableColumn<Prospecto, Integer> colTelefono;
+    private TableColumn<Prospecto, String> colTelefono;
 
     @FXML
     private TableColumn<Prospecto, String> colAfiliacion;
@@ -139,9 +139,11 @@ public class CPController {
                 new javafx.beans.property.SimpleStringProperty(cellData.getValue().getApellidos())
         );
 
-        colTelefono.setCellValueFactory(cellData ->
-                new javafx.beans.property.SimpleIntegerProperty(cellData.getValue().getTelefono()).asObject()
-        );
+        colTelefono.setCellValueFactory(cellData -> {
+            String tel = cellData.getValue().getTelefono() != null ?
+                    cellData.getValue().getTelefono() : "";
+            return new javafx.beans.property.SimpleStringProperty(tel);
+        });
 
         colAfiliacion.setCellValueFactory(cellData -> {
             String afiliacion = cellData.getValue().getAfiliado() != null ?

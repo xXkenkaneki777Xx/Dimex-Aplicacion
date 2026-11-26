@@ -19,7 +19,6 @@ import java.sql.Date;
 
 public class RegistroController {
 
-
     @FXML
     private TextField nombreTextField;
     @FXML
@@ -67,13 +66,13 @@ public class RegistroController {
         cargarLogo();
         configurarMenu();
     }
+
     @FXML
     private void regresarAlMain(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/appdimex/main-view.fxml"));
             Parent root = loader.load();
 
-            // En MenuItem obtenemos el Stage a través del menú desplegable (ParentPopup)
             MenuItem menuItem = (MenuItem) event.getSource();
             Stage stage = (Stage) menuItem.getParentPopup().getOwnerWindow();
 
@@ -106,13 +105,11 @@ public class RegistroController {
         navegarA("/com/example/appdimex/main-view.fxml");
     }
 
-    // Método auxiliar seguro para cambiar de vista desde cualquier lugar de esta pantalla
     private void navegarA(String rutaFxml) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(rutaFxml));
             Parent root = loader.load();
 
-            // En lugar de usar el evento del MenuItem, obtenemos la ventana desde el Logo
             Stage stage = (Stage) logoImageView.getScene().getWindow();
             stage.getScene().setRoot(root);
 
@@ -122,28 +119,26 @@ public class RegistroController {
         }
     }
 
-    private void ventanaAyuda(){
+    private void ventanaAyuda() {
         AyudaView ventanaAyuda = new AyudaView();
-        ventanaAyuda.mostrar("Ventana de ayuda","Para atender asustos relacionados \na la institucion " +
-                "le recomendamos asistir de forma presensial \nsi no puede llevar acabo esta accion o prefiere un trato a distancia" +
-                "puede llamar a nuestra linea de ayuda al sigueite numero 715 120 16 04");
+        ventanaAyuda.mostrar(
+                "Ventana de ayuda",
+                "Para atender asuntos relacionados a la institución le recomendamos asistir de forma presencial; " +
+                        "si no puede llevar a cabo esta acción o prefiere un trato a distancia, puede llamar a nuestra " +
+                        "línea de ayuda al siguiente número: 715 120 16 04"
+        );
     }
+
     private void abrirVentanaConsulta() {
         try {
-            // Cargar el FXML de la ventana de consulta
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/appdimex/ConsultaProspectos.fxml"));
             Parent root = loader.load();
 
-            // Crear una nueva escena
             Scene scene = new Scene(root, 800, 650);
 
-            // Crear un nuevo Stage (ventana)
             Stage stage = new Stage();
             stage.setTitle("Consulta de Prospectos");
             stage.setScene(scene);
-
-
-            // Mostrar la ventana
             stage.show();
 
             System.out.println("✅ Ventana de consulta abierta");
@@ -154,6 +149,7 @@ public class RegistroController {
             mostrarAlerta("Error", "No se pudo abrir la ventana de consulta: " + e.getMessage());
         }
     }
+
     private void configurarChoiceBox() {
         afiliacionChoiceBox.getItems().setAll(Afiliacion.values());
         afiliacionChoiceBox.setValue(Afiliacion.IMSS);
@@ -176,33 +172,26 @@ public class RegistroController {
     private void configurarBotones() {
         realizarButton.setOnAction(event -> realizarCotizacion());
         cancelarButton.setOnAction(event -> cancelar());
-
     }
 
     private void realizarCotizacion() {
         try {
-
             String nombre = nombreTextField.getText().trim();
             String apellidos = apellidosTextField.getText().trim();
-
+            String telefono = telefonoTextField.getText().trim();
 
             if (nombre.isEmpty() || apellidos.isEmpty()) {
                 mostrarAlerta("Error", "Nombre y apellidos son obligatorios");
                 return;
             }
 
-
-            int telefono = 0;
-            try {
-                telefono = Integer.parseInt(telefonoTextField.getText().trim());
-            } catch (NumberFormatException e) {
-                mostrarAlerta("Error", "El teléfono debe ser un número válido");
+            if (!telefono.matches("\\d{10}")) {
+                mostrarAlerta("Error", "El teléfono debe contener exactamente 10 dígitos numéricos");
                 return;
             }
 
             String banco = bancoTextField.getText().trim();
             String direccion = direccionTextArea.getText().trim();
-
 
             Afiliacion afiliacion = afiliacionChoiceBox.getValue();
             if (afiliacion == null) {
@@ -210,16 +199,13 @@ public class RegistroController {
                 return;
             }
 
-
             Date fechaNacimiento = null;
             if (fechaNacimientoDatePicker.getValue() != null) {
-
                 fechaNacimiento = Date.valueOf(fechaNacimientoDatePicker.getValue());
             } else {
                 mostrarAlerta("Error", "Debes seleccionar una fecha de nacimiento");
                 return;
             }
-
 
             Prospecto nuevoProspecto = new Prospecto(
                     nombre,
@@ -231,12 +217,9 @@ public class RegistroController {
                     direccion
             );
 
-
             ProspectoDao prospectoDao = new ProspectoDao();
             prospectoDao.registrar(nuevoProspecto);
-
-
-
+            limpiarCampos();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -265,5 +248,4 @@ public class RegistroController {
         alert.setContentText(mensaje);
         alert.showAndWait();
     }
-
 }

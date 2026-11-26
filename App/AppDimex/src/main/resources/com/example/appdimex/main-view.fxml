@@ -37,7 +37,8 @@
             <items>
                 <MenuItem fx:id="registrarProspectoMenuItem"
                           mnemonicParsing="false"
-                          text="Registrar Prospecto"/>
+                          text="Cerrar Sesión"
+                          onAction="#abrirInicioSesion"/>
 
                 <MenuItem fx:id="ayudaMenuItem"
                           mnemonicParsing="false"
