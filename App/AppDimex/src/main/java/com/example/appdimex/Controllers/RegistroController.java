@@ -234,7 +234,7 @@ public class RegistroController {
 
             ProspectoDao prospectoDao = new ProspectoDao();
             prospectoDao.registrar(nuevoProspecto);
-
+limpiarCampos();
 
 
 
