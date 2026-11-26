@@ -1,3 +1,4 @@
+
 package com.example.appdimex.Controllers;
 
 import com.example.appdimex.model.Usuario;
@@ -9,7 +10,6 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Screen;
@@ -22,9 +22,6 @@ public class MainController {
 
     @FXML
     private Button cambiarTasasButton;
-
-    @FXML
-    private MenuItem registrarProspectoMenuItem;
 
     @FXML
     private ImageView logoImageView;
@@ -63,17 +60,6 @@ public class MainController {
         );
     }
 
-    @FXML
-    private void abrirInicioSesion(ActionEvent event) {
-        this.usuarioLogueado = null;
-
-        navegarA(
-                event,
-                "/com/example/appdimex/InicioSesion.fxml",
-                "Inicio de Sesión"
-        );
-    }
-
     private void navegarA(ActionEvent event, String rutaFxml, String nombreVista) {
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -89,12 +75,8 @@ public class MainController {
                 cotizacionController.setUsuarioLogueado(usuarioLogueado);
             }
 
-            Stage stage;
-            if (event != null && event.getSource() instanceof Node) {
-                stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            } else {
-                stage = (Stage) logoImageView.getScene().getWindow();
-            }
+            Stage stage = (Stage) ((Node) event.getSource())
+                    .getScene().getWindow();
 
             stage.getScene().setRoot(root);
 
