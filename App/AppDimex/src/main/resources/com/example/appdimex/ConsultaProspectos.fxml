@@ -21,7 +21,6 @@
         <!-- Menú -->
         <MenuButton layoutX="235.0" layoutY="19.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="95.0" text="Menú">
             <items>
-                <MenuItem fx:id="registrarProspectoMenuItem" mnemonicParsing="false" onAction="#abrirRegistroProspecto" text="Registrar Prospecto" />
                 <MenuItem fx:id="ayudaMenuItem" mnemonicParsing="false" text="Ayuda" />
                 <MenuItem fx:id="regresarMenuItem" mnemonicParsing="false" onAction="#regresarAlMain" text="Regresar al menú" />
             </items>

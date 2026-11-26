@@ -39,9 +39,6 @@
         <MenuButton mnemonicParsing="false"
                     text="Menú">
             <items>
-                <MenuItem fx:id="registrarProspectoMenuItem"
-                          mnemonicParsing="false"
-                          text="Registrar Prospecto"/>
 
                 <MenuItem fx:id="ayudaMenuItem"
                           mnemonicParsing="false"
